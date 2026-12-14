@@ -1,4 +1,4 @@
-﻿# Agent Workflow Skill — Universal Agent Instructions
+# Agent Workflow Skill — Universal Agent Instructions
 # Bộ Kỹ Năng Quy Trình Agent — Hướng Dẫn Vạn Năng Cho Mọi AI
 
 > **For AI Agents**: This file is your operating manual. Read it COMPLETELY before
@@ -107,9 +107,20 @@ Every individual task or sub-problem MUST follow its dedicated Micro-Loop:
 
 ---
 
-## 🧭 AUTO-ROUTING TABLE: When to Invoke Which Skill (59 Skills)
+## 🧭 AUTO-ROUTING TABLE: When to Invoke Which Skill (76 Skills)
 
-**YOU DO NOT WAIT for the user to name a skill.** Detect intent, invoke automatically.
+**YOU DO NOT WAIT for the user to name a skill.** Detect intent + **domain**, invoke automatically.
+
+### 🛡️ DOMAIN ISOLATION GATE (MANDATORY — Read Before Routing)
+
+Before loading any skill, classify the active task into **Track A (Web)** or **Track B (Python / Animation / MCP)**. **NEVER cross-load domain-specific skills:**
+
+- **Track A — Web / Frontend / Supabase / Vercel** (`.ts`, `.tsx`, `.js`, `.jsx`, `package.json`, React, Vite, Next.js, Supabase, Playwright, CSS/UI):
+  - Use Phases 1–6 Web skills below.
+  - **DO NOT** load `python-*`, `async-python-patterns`, `uv-package-manager`, or `mcp-builder` (unless explicitly building a TypeScript MCP server).
+- **Track B — Python / Animation Tools / MCP Servers** (`.py`, `pyproject.toml`, `uv`, `pytest`, Manim, Blender `bpy`, PySide/PyQt, FFmpeg, FastMCP / `mcp`):
+  - Use **Track B** skills + **Domain-Agnostic** skills (`brainstorming`, `requirements-interview`, `grill-me`, `design-and-document`, `plan-tasks`, `tdd-workflow`, `diagnose-bug`, `debug-issue`, `code-review`, `simplify-code`, `refactor-safely`, `verification-before-completion`, `finishing-a-development-branch`, `ci-cd-and-automation`).
+  - **DO NOT** load Web-only skills (`vercel-react-*`, `tanstack-query-best-practices`, `zustand-state-management`, `supabase*`, `deploy-to-vercel`, `seo-audit`, `audit-website`, `huashu-design`, `apple-design`, `playwright-best-practices`, etc.) or apply TypeScript/Supabase RLS rules to Python code.
 
 ### Phase 1: Product Discovery & Requirements (4 skills)
 
@@ -204,12 +215,44 @@ Every individual task or sub-problem MUST follow its dedicated Micro-Loop:
 | New session start | `using-superpowers` | Initialize tools |
 | "caveman", "be brief" | `caveman-mode` | Compressed responses |
 
+### 🐍 Track B: Python Engineering, Animation Tools & MCP Servers (17 skills)
+
+> **Isolation Rule:** Only invoke these skills for Python / Animation Tool / MCP Server tasks. Never invoke them during Web/React/Supabase tasks.
+
+| Trigger | Skill | Purpose |
+|---|---|---|
+| Creating MCP servers, FastMCP tools/resources/prompts | `mcp-builder` | Agent-centric MCP design & FastMCP |
+| Setting up Python env, `uv`, `pyproject.toml`, lockfiles | `uv-package-manager` | Fast dependency & venv management |
+| Project layout, module boundaries, `src/` structure | `python-project-structure` | Clean Python package architecture |
+| Distributing CLI/tool/MCP via PyPI, `uvx`, entrypoints | `python-packaging` | Build, metadata & distribution |
+| Settings, env vars, pydantic-settings, config files | `python-configuration` | Type-safe configuration management |
+| Architecture, SOLID, composition, Pythonic idioms | `python-design-patterns` | Clean Pythonic design |
+| Strict type hints, mypy/pyright, generics, Protocols | `python-type-safety` | Static type safety |
+| PEP 8, Ruff linting/formatting, docstrings, naming | `python-code-style` | Consistent Python code style |
+| Avoiding mutable defaults, god objects, bad patterns | `python-anti-patterns` | Pitfall prevention |
+| `asyncio`, event loops, concurrent I/O, non-blocking MCP | `async-python-patterns` | Safe async concurrency |
+| Long-running render/export queues, workers, task scheduling | `python-background-jobs` | Background & queue processing |
+| Retries, timeouts, circuit breakers, subprocess fallbacks | `python-resilience` | Fault-tolerant execution |
+| Context managers, file/process handles, GPU/memory cleanup | `python-resource-management` | Leak-free resource lifecycle |
+| Custom exceptions, error hierarchies, validation | `python-error-handling` | Explicit error contracts |
+| Profiling (`cProfile`), memory, optimizing animation/render loops | `python-performance-optimization` | Speed & memory optimization |
+| `pytest`, fixtures, mocking, `pytest-asyncio`, coverage | `python-testing-patterns` | Comprehensive Python testing |
+| Structured logging, tracing, metrics for Python tools/MCPs | `python-observability` | Production diagnostics |
+
 ---
 
 ## 🌳 WORKFLOW DECISION TREE
 
 ```
 User sends a request
+        |
+        v
+[DOMAIN GATE] Is this Python / Animation Tool / MCP?
+   |
+   +-- YES (Track B) --> Load ONLY Track B + Domain-Agnostic skills
+   |                     (Skip React/Supabase/Vercel/UI Web skills)
+   |
+   +-- NO (Track A: Web) --> Skip Track B Python/MCP skills, then:
         |
         v
 Is it a bug fix or error? ---- YES --> Phase 4 (diagnose/debug/build-error)
@@ -252,17 +295,15 @@ Every agent MUST comply with the rules located in `rules/` and `.agents/rules/`:
 2. **KARPATHY SIMPLICITY & SURGICAL CHANGES (`rules/disciplined-reasoning.md`)**:
    Prioritize extreme simplicity. 50 lines of clean code beat 200 lines of abstractions.
    Only touch what is strictly necessary. Never touch or refactor unrelated working code.
-3. **TYPESCRIPT STRICT & ANTI-CHEAT (`rules/typescript.md`)**:
-   - **NO `any`**: Use `unknown` with safe Type Narrowing.
-   - **NO CHEATING ASSERTIONS**: Cấm `as any` or `as unknown as T`.
-   - **NO COMPILER SUPPRESSION**: ABSOLUTELY NO `// @ts-ignore` or `// @ts-nocheck`.
-   - **EXPLICIT RETURN TYPES**: Required for all exported functions and APIs.
+3. **LANGUAGE-SCOPED STRICTNESS**:
+   - **Web / TypeScript (`rules/typescript.md`)**: NO `any`, NO `as any` / `as unknown as T`, NO `// @ts-ignore` / `// @ts-nocheck`, explicit return types for exported functions/APIs.
+   - **Python (`python-type-safety`, `python-code-style`)**: Enforce type annotations on public functions/APIs, validate external/MCP boundaries with Pydantic, lint/format with `ruff`, and verify with `pytest`.
 4. **VERIFICATION WITH HARD EVIDENCE (`verification-before-completion`)**:
    NEVER claim work is done without running verification commands and presenting real green test output.
 5. **KNOWLEDGE GRAPH FIRST (`code-review-graph`)**:
    Always query the Knowledge Graph before falling back to manual grep/glob.
 6. **SECURITY & ZERO-SECRET LEAK (`rules/typescript/security.md`)**:
-   Never hardcode keys/tokens. Always enforce Supabase Row Level Security (RLS).
+   Never hardcode keys/tokens. Enforce Supabase Row Level Security (RLS) on Web/Supabase projects, and strict input/path validation on Python/MCP tools.
 7. **DECISION DOCUMENTATION (`rules/typescript/patterns.md`)**:
    Always record architectural decisions and schema changes in living docs.
 
