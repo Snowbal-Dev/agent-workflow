@@ -1,11 +1,11 @@
 ﻿# 🏢 Agent Workflow
 ## The Complete AI Agent Software Engineering Enterprise
-### 59 Production-Grade Skills · 6-Phase Lifecycle · 5 Operational Micro-Loops · 100% Standalone Offline
+### 76 Production-Grade Skills · 2 Isolated Tracks (Web & Python/MCP) · 6-Phase Lifecycle · 100% Standalone Offline
 
-[![Skills](https://img.shields.io/badge/skills-59%20production--grade-blue.svg)]()
+[![Skills](https://img.shields.io/badge/skills-76%20production--grade-blue.svg)]()
 [![Standard](https://img.shields.io/badge/standard-Enterprise%20Production-gold.svg)]()
 [![Architecture](https://img.shields.io/badge/architecture-100%25%20Standalone%20Offline-green.svg)]()
-[![Stack](https://img.shields.io/badge/stack-React%20%2B%20Vite%20%2B%20Supabase%20%2B%20Vercel-success.svg)]()
+[![Stack](https://img.shields.io/badge/stack-React%20%2B%20Supabase%20%2B%20Vercel%20%7C%20Python%20%2B%20FastMCP-success.svg)]()
 [![Agents](https://img.shields.io/badge/compatibility-Gemini%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex%20%7C%20GPT--4o%20%7C%20Grok-purple.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)]()
 
@@ -17,9 +17,9 @@
 
 Instead of writing unverified code, hallucinating APIs, or suppressing TypeScript errors, your agent adheres to an **autonomous 6-phase development lifecycle**, **5 operational micro-loops**, and **immutable constitutional engineering rules** inspired by Andrej Karpathy (Tesla/OpenAI) and Addy Osmani (Google).
 
-All **59 battle-tested skills** are packaged **100% standalone offline** — clone and run with zero external dependencies.
+All **76 battle-tested skills** (59 Web/Fullstack + 17 Python/Animation/MCP) are packaged **100% standalone offline** — clone and run with zero external dependencies, protected by a **Domain Isolation Gate** so Web and Python/MCP skills never cross-trigger.
 
-> 🇻🇳 **Dành cho lập trình viên Việt Nam**: `agent-workflow` đóng gói cả một "Tổng Công Ty 59 AI Agents Senior" hoạt động hoàn toàn độc lập 100% offline. Với quy trình 6 pha Enterprise, 5 vòng lặp vi mô và luật thép chống code ẩu (Karpathy Guidelines + Strict TypeScript), AI sẽ tự động lắng nghe ngôn ngữ tự nhiên để kích hoạt đúng chuyên gia mà bạn không cần phải gõ câu lệnh hay nhớ tên skill thủ công.
+> 🇻🇳 **Dành cho lập trình viên Việt Nam**: `agent-workflow` đóng gói cả một "Tổng Công Ty 76 AI Agents Senior" hoạt động hoàn toàn độc lập 100% offline, chia rõ 2 nhánh **Track A (Web: React/Supabase/Vercel)** và **Track B (Python: Tool Animation & Tự build MCP Server)** với cơ chế **Domain Isolation Gate** chống lẫn skill giữa 2 môi trường. AI sẽ tự động lắng nghe ngôn ngữ tự nhiên để kích hoạt đúng chuyên gia mà bạn không cần phải gõ câu lệnh hay nhớ tên skill thủ công.
 
 ---
 
@@ -187,7 +187,7 @@ flowchart TD
 
 ---
 
-## 📋 The 59-Skill Catalog
+## 📋 The 76-Skill Catalog
 
 ### 1. Product Management & Business Analysis (4 Skills)
 - `brainstorming`: Structured exploratory ideation to turn raw concepts into specs.
@@ -258,6 +258,27 @@ flowchart TD
 - `audit-website`: Comprehensive 260+ rule website audits via Squirrelscan.
 - `seo-audit`: Technical SEO, Open Graph tags, and JSON-LD structured data.
 - `finishing-a-development-branch`: Git branch squash, clean commit history, and PR preparation.
+
+### 8. Python Engineering, Animation Tools & MCP Servers (17 Skills — Track B)
+> **Domain Isolation:** Automatically triggered only for Python / Animation Tool / MCP Server tasks (`pyproject.toml`, `.py`, `uv`, `pytest`, Manim, Blender `bpy`, FastMCP). Never loaded on Web/React/Supabase tasks.
+
+- `mcp-builder`: End-to-end guide for building custom MCP servers in Python (`FastMCP`) or Node/TypeScript (`MCP SDK`).
+- `uv-package-manager`: Fast dependency management, virtual environments, and lockfiles with `uv`.
+- `python-project-structure`: Clean `src/` package architecture, module boundaries, and `__all__` public APIs.
+- `python-packaging`: Distributable Python packages, CLI entrypoints, and `uvx`/PyPI publishing.
+- `python-configuration`: Type-safe environment and config management via `pydantic-settings`.
+- `python-design-patterns`: Pythonic KISS, Separation of Concerns, and composition over inheritance.
+- `python-type-safety`: Strict type hints, generics, `Protocol`, and `mypy`/`pyright` checking.
+- `python-code-style`: PEP 8, Ruff linting/formatting, naming conventions, and docstrings.
+- `python-anti-patterns`: Checklist to prevent mutable defaults, god objects, and common pitfalls.
+- `async-python-patterns`: Safe `asyncio` concurrency, event loops, and non-blocking I/O for MCP/tools.
+- `python-background-jobs`: Task queues, workers, and long-running render/export pipelines.
+- `python-resilience`: Retries, exponential backoff, timeouts, and fault-tolerant execution.
+- `python-resource-management`: Context managers, cleanup patterns, and leak-free process/file handles.
+- `python-error-handling`: Input validation, exception hierarchies, and explicit error contracts.
+- `python-performance-optimization`: `cProfile`, memory profiling, and optimizing heavy animation/render loops.
+- `python-testing-patterns`: Comprehensive `pytest` fixtures, mocking, parameterization, and `pytest-asyncio`.
+- `python-observability`: Structured logging, metrics, and tracing for Python tools and MCP servers.
 - `using-superpowers`: Agent environment initialization and meta orchestration.
 
 ### 8. Meta Communication (2 Skills)
